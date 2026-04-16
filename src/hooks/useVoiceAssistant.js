@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
-import voiceRecognitionService from '../services/nlp/voiceRecognitionService';
-import commandProcessor from '../services/nlp/commandProcessor';
-import speechSynthesis from '../services/nlp/speechSynthesis';
+import voiceRecognitionService from '../services/nlp/voiceRecognitionService.js';
+import commandProcessor from '../services/nlp/commandProcessor.js';
+import speechSynthesis from '../services/nlp/speechSynthesis.js';
 
 export const useVoiceAssistant = (products, callbacks) => {
   const [isListening, setIsListening] = useState(false);
@@ -32,6 +32,14 @@ export const useVoiceAssistant = (products, callbacks) => {
         
         try {
           const processedResult = await commandProcessor.processCommand(result.transcript);
+          console.log('Processed result:', processedResult);
+          console.log('Setting response to:', processedResult.response);
+          console.log('Full result object:', {
+            intent: processedResult.intent,
+            quantity: processedResult.result.quantity,
+            product: processedResult.result.product?.name,
+            success: processedResult.result.success
+          });
           setResponse(processedResult.response);
           
           // Speak the response
@@ -39,6 +47,7 @@ export const useVoiceAssistant = (products, callbacks) => {
           
           // Clear after 5 seconds
           setTimeout(() => {
+            console.log('Clearing transcript and response');
             setTranscript('');
             setResponse('');
           }, 5000);

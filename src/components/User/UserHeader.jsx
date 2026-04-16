@@ -127,13 +127,25 @@ const UserHeader = ({
         )}
         
         {/* Voice Command Feedback */}
-        {voiceCommand && !voiceError && (
-          <div className="mt-4 bg-indigo-50 border-2 border-indigo-200 rounded-lg p-4 animate-fade-in">
+        {voiceError && (
+          <div className="mt-4 bg-red-50 border-2 border-red-200 rounded-lg p-4 animate-fade-in">
             <div className="flex items-start gap-3">
-              <Mic className="text-indigo-600 mt-1" size={20} />
+              <AlertCircle className="text-red-600 mt-1" size={20} />
               <div className="flex-1">
                 <p className="text-sm font-semibold text-red-800 mb-1">Error</p>
                 <p className="text-sm text-red-700">{voiceError}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {voiceCommand && !voiceError && (
+          <div className="mt-4 bg-green-50 border-2 border-green-200 rounded-lg p-4 animate-fade-in">
+            <div className="flex items-start gap-3">
+              <Mic className="text-green-600 mt-1" size={20} />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-green-800 mb-1">Voice Response</p>
+                <p className="text-sm text-green-700">{voiceCommand}</p>
               </div>
             </div>
           </div>

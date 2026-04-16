@@ -27,10 +27,24 @@ export const URGENCY_LEVELS = {
 
 export const VOICE_COMMANDS = [
   'add wireless headphones to cart',
+  'add 3 apples to cart',
+  'add 2 headphones to cart',
   'show me electronics',
   'search for milk',
   'what are your recommendations',
-  'show my cart'
+  'show my cart',
+  'list all products',
+  'what is the price of headphones',
+  'is milk in stock',
+  'tell me about the smart watch',
+  'remove apples from cart',
+  'clear my cart',
+  'what is my cart total',
+  'show me product reviews',
+  'compare headphones and earbuds',
+  'show my order history',
+  'filter by grocery',
+  'logout'
 ];
 
 export const PRICING_CONFIG = {

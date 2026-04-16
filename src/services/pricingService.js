@@ -1,4 +1,4 @@
-import { PRICING_CONFIG } from '../utils/constants';
+import { PRICING_CONFIG } from '../utils/constants.js';
 
 export const applyDynamicPricing = (products) => {
   return products.map(product => {

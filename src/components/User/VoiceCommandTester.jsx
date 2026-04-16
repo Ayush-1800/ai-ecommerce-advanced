@@ -6,10 +6,10 @@ const VoiceCommandTester = ({ products }) => {
   const [testResults, setTestResults] = useState([]);
 
   const testCallbacks = {
-    addToCart: (product) => {
+    addToCart: (product, quantity = 1) => {
       setTestResults(prev => [...prev, { 
         type: 'success', 
-        message: `✓ Added ${product.name} to cart`,
+        message: `✓ Added ${quantity}x ${product.name} to cart`,
         timestamp: new Date().toLocaleTimeString()
       }]);
     },

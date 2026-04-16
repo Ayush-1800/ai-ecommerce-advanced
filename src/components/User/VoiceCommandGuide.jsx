@@ -33,12 +33,16 @@ const VoiceCommandGuide = () => {
     {
       category: 'Navigation',
       icon: <Grid size={20} className="text-purple-600" />,
-      description: 'Browse different categories',
+      description: 'Browse different sections of the store',
       commands: [
         { text: 'Show [category]', example: 'Show electronics' },
         { text: 'Display [category] items', example: 'Display grocery items' },
         { text: 'View [category] section', example: 'View grocery section' },
-        { text: 'Show me all [category]', example: 'Show me all electronics' }
+        { text: 'Show me all [category]', example: 'Show me all electronics' },
+        { text: 'Go to cart', example: 'Go to cart' },
+        { text: 'Go to products', example: 'Go to products' },
+        { text: 'Go to recommendations', example: 'Go to recommendations' },
+        { text: 'Go to checkout', example: 'Go to checkout' }
       ]
     },
     {

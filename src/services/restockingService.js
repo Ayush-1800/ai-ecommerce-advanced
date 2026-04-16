@@ -1,4 +1,4 @@
-import { RESTOCKING_CONFIG } from '../utils/constants';
+import { RESTOCKING_CONFIG } from '../utils/constants.js';
 
 export const checkRestocking = (products) => {
   return products.map(product => {

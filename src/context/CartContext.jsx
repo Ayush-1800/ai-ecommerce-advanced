@@ -13,16 +13,19 @@ export const useCart = () => {
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
-  const addToCart = (product) => {
+  const addToCart = (product, quantity = 1) => {
+    console.log(`[CartContext] addToCart - product: ${product?.name}, quantity: ${quantity}`);
     const existing = cart.find(item => item.id === product.id);
     if (existing) {
+      console.log(`[CartContext] Product exists, updating from ${existing.quantity} to ${existing.quantity + quantity}`);
       setCart(cart.map(item =>
         item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: item.quantity + quantity }
           : item
       ));
     } else {
-      setCart([...cart, { ...product, quantity: 1 }]);
+      console.log(`[CartContext] New product, adding with quantity ${quantity}`);
+      setCart([...cart, { ...product, quantity }]);
     }
   };
 

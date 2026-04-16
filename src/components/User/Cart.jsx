@@ -4,9 +4,12 @@ import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { logActivity } from '../../services/activityService';
 
+import { useNavigation } from '../../context/NavigationContext';
+
 const Cart = ({ onCheckout, setUserActivities }) => {
   const { currentUser } = useAuth();
   const { cart, updateQuantity, removeFromCart, cartTotal } = useCart();
+  const { navigate } = useNavigation();
 
   const handleUpdateQuantity = (productId, productName, change) => {
     updateQuantity(productId, change);
@@ -23,7 +26,7 @@ const Cart = ({ onCheckout, setUserActivities }) => {
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-800">Shopping Cart</h2>
         <button
-          onClick={() => window.location.reload()}
+          onClick={() => navigate('products')}
           className="text-indigo-600 hover:text-indigo-700 font-semibold flex items-center gap-2"
         >
           <ArrowLeft size={18} />
@@ -37,7 +40,7 @@ const Cart = ({ onCheckout, setUserActivities }) => {
           <p className="text-gray-500 text-xl font-medium mb-2">Your cart is empty</p>
           <p className="text-gray-400 mb-6">Add some products to get started!</p>
           <button
-            onClick={() => window.location.reload()}
+            onClick={() => navigate('products')}
             className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg transition font-semibold"
           >
             Start Shopping

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProductProvider } from './context/ProductContext';
 import { CartProvider } from './context/CartContext';
+import { NavigationProvider } from './context/NavigationContext';
 import LoginScreen from './components/Auth/LoginScreen';
 import AdminDashboard from './components/Admin/AdminDashboard';
 import UserInterface from './components/User/UserInterface';
@@ -27,7 +28,9 @@ function App() {
     <AuthProvider>
       <ProductProvider>
         <CartProvider>
-          <AppContent />
+          <NavigationProvider>
+            <AppContent />
+          </NavigationProvider>
         </CartProvider>
       </ProductProvider>
     </AuthProvider>
